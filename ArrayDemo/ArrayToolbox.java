@@ -60,4 +60,44 @@ public class ArrayToolbox
         
         return -1; 
     }
+    
+    
+    //Selection sort runs in quadratic time )(n^2)
+    //At most it performs n-1 swaps
+    public static void selectionSort(int[] arr) {
+        for (int i=0; i<arr.length-1; i++) {
+            int minIndex= i;
+            
+            //Find the index of the smallest element in the unsorted regio n
+            for (int j=i+1; j< arr.length; j++) {
+                if (arr[j] < arr[minIndex]) {
+                    minIndex= j;
+                }
+            }
+            
+            //Swap the found minimum into position i
+            int tempValue=arr[i];
+            arr[i]=arr[minIndex];
+            arr[minIndex]=tempValue;
+            
+        }
+    }
+    
+    
+    //Best case; Linear Time O(N)
+    //Worst case: Quadratic Time O(n^2)
+    public static void insertionSort(int[] arr) {
+        for (int i=1; i<arr.length; i++) {
+            int key= arr[i]; // Elements to insert into the sorted position
+            int j=i-1;
+            
+            // Shift elements greater than key to the right
+            while (j>= 0 && arr[j] > key) {
+                arr[j+1] = arr[j];
+                j--;
+            }
+            
+            arr[j+1]=key;
+        }
+    }
 }
